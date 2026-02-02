@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>WhatsApp UI Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #e5ddd5;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    
+    .sidebar {
+      width: 30%;
+      background: #fff;
+      border-right: 1px solid #ddd;
+    }
+
+    .sidebar-header {
+      position: relative;
+      padding: 15px;
+      font-weight: bold;
+      background: #075e54;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-btn {
+      cursor: pointer;
+      font-size: 24px;
+      user-select: none;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 55px;
+      right: 10px;
+      background: white;
+      color: black;
+      width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 100;
+    }
+
+    .dropdown-menu .item {
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .dropdown-menu .item:hover {
+      background: #f0f2f5;
+    }
+
+    .chat-list {
+      padding: 10px;
+    }
+
+    .chat {
+      padding: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+
+    .chat:hover,
+    .chat.active {
+      background: #f0f2f5;
+    }
+
+    .chat .name {
+      font-weight: bold;
+      display: block;
+    }
+
+    .chat .msg {
+      font-size: 13px;
+      color: gray;
+    }
+
+   
+    .chat-area {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+   
+    <div class="sidebar">
+      <div class="sidebar-header">
+        WhatsApp
+        <div class="menu-btn" onclick="toggleMenu()">⋮</div>
+
+        <div class="dropdown-menu" id="menu">
+          <div class="item">Новая группа</div>
+          <div class="item">Избранные сообщения</div>
+          <div class="item">Выбрать чаты</div>
+          <div class="item">Пометить всё как прочитанное</div>
+          <div class="item">Блокировка приложения</div>
+          <div class="item">Выйти</div>
+        </div>
+      </div>
+
+      <div class="chat-list">
+        <div class="chat active" onclick="openChat('you')">
+          <span class="name">You</span>
+          <span class="msg">Фото</span>
+        </div>
+
+        <div class="chat" onclick="openChat('BEKEN ATA AULETI')">
+          <span class="name">BEKEN ATA AULETI</span>
+          <span class="msg">Қабыл болсын</span>
+        </div>
+
+        <div class="chat" onclick="openChat('Бақыттың жанұясы')">
+          <span class="name">Бақыттың жанұясы</span>
+          <span class="msg">Жаңа хабарлама</span>
+        </div>
+      </div>
+    </div>
+
+   
+    <div class="chat-area">
+      <img style="height: 850px;" src="Снимок экрана 2026-02-02 в 06.08.35.png" alt="chat screenshot" />
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    document.addEventListener("click", function (e) {
+      const menu = document.getElementById("menu");
+      const btn = document.querySelector(".menu-btn");
+
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.style.display = "none";
+      }
+    });
+
+  
+    function openChat(name) {
+      alert("Открыт чат с: " + name);
+    }
+  </script>
+</body>
+</html>
